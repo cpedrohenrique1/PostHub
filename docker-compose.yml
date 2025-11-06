@@ -1,0 +1,15 @@
+services:
+  back-end:
+    build: 
+      context: ./PostHub-backend
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+  front-end:
+    build: 
+      context: ./PostHub-frontend
+      dockerfile: Dockerfile
+    ports:
+      - "8081:8081"
+    depends_on:
+      - back-end
